@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   FaJava,
@@ -9,9 +10,22 @@ import {
   FaGitAlt,
   FaFilePdf,
   FaJenkins,
+  FaBars,
+  FaTimes,
 } from "react-icons/fa";
 import {
   SiSpringboot,
+  SiSpring,
+  SiLangchain,
+  SiApachekafka,
+  SiRabbitmq,
+  SiRedis,
+  SiKubernetes,
+  SiGitlab,
+  SiGrafana,
+  SiPrometheus,
+  SiApachemaven,
+  SiGradle,
   SiAngular,
   SiNextdotjs,
   SiJavascript,
@@ -38,15 +52,70 @@ type Project = {
   github: string;
 };
 
+type Job = {
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  points: string[];
+  tech?: string;
+};
+
+const navLinks = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#resume", label: "Resume" },
+  { href: "#contact", label: "Contact" },
+];
+
+const jobs: Job[] = [
+  {
+    company: "Firmway GmbH",
+    role: "Working Student, Backend Developer",
+    period: "June 2026 – Present",
+    location: "Frankfurt am Main, Germany",
+    points: [
+      "Reduced the cost per run of an LLM-based supplier-mapping pipeline. Built a Java filter that drops candidates without evidence before paid lookups and AI calls. Changed the Python AI gateway to run a second-model check only on rejected candidates.",
+      "Developed the company-matching logic in Java and Spring Boot that recognizes the same company under different names across trade, news and LinkedIn data.",
+      "Developed a Java 21 library that estimates outage duration, frequency and financial loss for supply-chain risks by country and supplier site.",
+    ],
+    tech: "Java 21, Spring Boot, Python, PostgreSQL, Kubernetes, GitLab CI/CD, Grafana, Prometheus",
+  },
+  {
+    company: "Fraunhofer IOSB-AST",
+    role: "Master's Thesis Student (thesis in progress)",
+    period: "July 2026 – Present",
+    location: "Ilmenau, Germany",
+    points: [
+      "Developing a pipeline that generates and validates JSON-LD from differently structured REST APIs, so that energy-sector systems can exchange data in decentralized data spaces such as Gaia-X.",
+      "Investigating how to handle ambiguous and inconsistent API structures, with the goal of reducing the integration time for new systems.",
+    ],
+  },
+  {
+    company: "Mphasis",
+    role: "Software Engineer",
+    period: "November 2020 – August 2023",
+    location: "Bangalore, India",
+    points: [
+      "Developed and maintained REST APIs with Java and Spring Boot for a large logistics integration project, exchanging real-time shipment and tracking data between the systems of two merging companies.",
+      "Designed a Spring Boot module that validates tracking IDs and converts their different formats into one standard.",
+      "Worked with SQL databases for shipment and customer data and NoSQL databases for high-volume tracking data.",
+      "Contributed to CI/CD pipelines and reviewed pull requests in Scrum teams.",
+    ],
+  },
+];
+
 export default function Home() {
   const [filter, setFilter] = useState("All");
-  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const projects: Project[] = [
     {
       title: "Real-Time Payment & Fraud Detection Platform",
       description:
-        "A production-grade, event-driven microservices platform for real-time payment processing with integrated fraud detection and ML-based risk scoring using rule-based checks and a scikit-learn model.",
+        "A payment platform of Spring Boot microservices that approves, reviews or blocks payments in real time, using rule-based checks and a scikit-learn risk model.",
       tech: "Java 17, Spring Boot, Spring Cloud, Apache Kafka, RabbitMQ, PostgreSQL, Python, FastAPI, Docker",
       tags: ["JavaSpring", "Python"],
       github:
@@ -119,34 +188,62 @@ export default function Home() {
       ],
     },
     {
-      title: "Frameworks & Libraries",
+      title: "Backend",
       items: [
         { label: "Spring Boot", icon: <SiSpringboot /> },
-        { label: "Angular", icon: <SiAngular /> },
-        { label: "Next.js", icon: <SiNextdotjs /> },
+        { label: "Spring Cloud", icon: <SiSpring /> },
         { label: "FastAPI", icon: <SiFastapi /> },
+        { label: "REST APIs", icon: null },
+        { label: "Microservices", icon: null },
       ],
     },
     {
-      title: "Databases",
+      title: "Generative AI",
+      items: [
+        { label: "LLM Integration", icon: null },
+        { label: "Spring AI", icon: <SiSpring /> },
+        { label: "LangChain4j", icon: <SiLangchain /> },
+        { label: "LLM Evaluation", icon: null },
+        { label: "Langfuse", icon: null },
+        { label: "Token Optimization", icon: null },
+      ],
+    },
+    {
+      title: "Databases & Messaging",
       items: [
         { label: "PostgreSQL", icon: <SiPostgresql /> },
         { label: "MySQL", icon: <SiMysql /> },
         { label: "MongoDB", icon: <SiMongodb /> },
+        { label: "Redis", icon: <SiRedis /> },
+        { label: "Kafka", icon: <SiApachekafka /> },
+        { label: "RabbitMQ", icon: <SiRabbitmq /> },
       ],
     },
     {
       title: "Cloud & DevOps",
       items: [
-        { label: "AWS", icon: <FaAws /> },
         { label: "Docker", icon: <FaDocker /> },
-        { label: "Git", icon: <FaGitAlt /> },
+        { label: "Kubernetes", icon: <SiKubernetes /> },
+        { label: "AWS (EC2, S3)", icon: <FaAws /> },
+        { label: "GitLab CI/CD", icon: <SiGitlab /> },
         { label: "Jenkins", icon: <FaJenkins /> },
+        { label: "Maven", icon: <SiApachemaven /> },
+        { label: "Gradle", icon: <SiGradle /> },
+        { label: "Grafana", icon: <SiGrafana /> },
+        { label: "Prometheus", icon: <SiPrometheus /> },
+      ],
+    },
+    {
+      title: "Frontend",
+      items: [
+        { label: "Angular", icon: <SiAngular /> },
+        { label: "Next.js", icon: <SiNextdotjs /> },
       ],
     },
     {
       title: "Tools",
       items: [
+        { label: "Git", icon: <FaGitAlt /> },
         { label: "IntelliJ IDEA", icon: <SiIntellijidea /> },
         { label: "PyCharm", icon: <SiPycharm /> },
         { label: "VS Code", icon: <VscVscode /> },
@@ -160,7 +257,8 @@ export default function Home() {
     {
       title: "Testing",
       items: [
-        { label: "JUnit", icon: <SiJunit5 /> },
+        { label: "JUnit 5", icon: <SiJunit5 /> },
+        { label: "AssertJ", icon: null },
         { label: "Mockito", icon: null },
       ],
     },
@@ -173,11 +271,39 @@ export default function Home() {
         {/* Navbar */}
         <nav className="flex items-center py-6 sticky top-0 bg-background/80 backdrop-blur-md z-50">
           <div className="hidden sm:flex gap-6 text-sm ml-auto">
-            <a href="#about" className="hover:opacity-70">About</a>
-            <a href="#projects" className="hover:opacity-70">Projects</a>
-            <a href="#skills" className="hover:opacity-70">Skills</a>
-            <a href="#contact" className="hover:opacity-70">Contact</a>
+            {navLinks.map((link) => (
+              <a key={link.href} href={link.href} className="hover:opacity-70">
+                {link.label}
+              </a>
+            ))}
           </div>
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="sm:hidden ml-auto p-3 -m-3 text-xl"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+          {menuOpen && (
+            <div
+              id="mobile-menu"
+              className="sm:hidden absolute top-full inset-x-0 bg-background border border-foreground/20 rounded-lg shadow-xl p-2"
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-3 text-base hover:opacity-70"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
         </nav>
 
         {/* Hero */}
@@ -191,14 +317,17 @@ export default function Home() {
               Hi, I am Sudarshan
             </h2>
             <p className="text-lg sm:text-xl max-w-xl mb-6 opacity-90">
-              A full-stack developer specializing in Java, Spring Boot, Angular
-              and modern web technologies.
+              A backend developer working with Java, Spring Boot and Python.
             </p>
           </div>
           <div className="flex-1 flex justify-center">
-            <img
-              src="/sudarshan.JPG"
-              alt="Sudarshan"
+            <Image
+              src="/sudarshan.jpg"
+              alt="Sudarshan Gopalakrishna"
+              width={640}
+              height={640}
+              sizes="224px"
+              preload
               className="w-48 h-48 sm:w-56 sm:h-56 rounded-full object-cover border border-foreground/20 shadow-xl shadow-foreground/10"
             />
           </div>
@@ -211,19 +340,53 @@ export default function Home() {
           </h2>
           <div className="max-w-3xl mx-auto text-center text-lg opacity-90">
             <p>
-              A backend-focused software developer with 3 years of experience at Mphasis,
-              working with Java, Spring Boot, and Angular. Currently pursuing a Masters
-              in Computer Science for Digital Media at Bauhaus-Universität Weimar, with a
-              growing interest in{" "}
-              <span className="font-semibold">Computer Vision and Image Analysis</span>.
+              I am a working student backend developer at Firmway in Frankfurt and
+              worked as a software engineer at Mphasis from 2020 to 2023. I am
+              completing a Master&apos;s in Computer Science for Digital Media at
+              Bauhaus-Universität Weimar and writing my thesis at Fraunhofer IOSB-AST.
+              I am looking for a full-time backend role around Frankfurt.
             </p>
+          </div>
+        </section>
+
+        {/* Experience */}
+        <section id="experience" className="py-20 fade-in" style={{ animationDelay: "0.2s" }}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-10 text-center">
+            Experience
+          </h2>
+          <div className="space-y-6">
+            {jobs.map((job) => (
+              <div
+                key={job.company}
+                className="border border-foreground/20 rounded-lg p-4 sm:p-6"
+              >
+                <div className="flex flex-col sm:flex-row sm:justify-between gap-1 mb-4">
+                  <div>
+                    <h3 className="text-lg sm:text-xl font-semibold">{job.company}</h3>
+                    <p className="text-sm">{job.role}</p>
+                  </div>
+                  <div className="text-sm opacity-70 sm:text-right shrink-0">
+                    <p>{job.period}</p>
+                    <p>{job.location}</p>
+                  </div>
+                </div>
+                <ul className="list-disc pl-5 space-y-2 text-sm opacity-80">
+                  {job.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+                {job.tech && (
+                  <p className="text-sm font-medium mt-4">Tech environment: {job.tech}</p>
+                )}
+              </div>
+            ))}
           </div>
         </section>
 
         {/* Projects */}
         <section
           id="projects"
-          className="py-20 fade-in scroll-mt-24"
+          className="py-20 fade-in"
           style={{ animationDelay: "0.2s" }}
         >
           <h2 className="text-3xl sm:text-4xl font-bold mb-10 text-center">

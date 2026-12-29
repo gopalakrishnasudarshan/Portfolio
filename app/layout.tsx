@@ -12,9 +12,23 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Sudarshan Gopalakrishna | Backend Developer";
+const description =
+  "Backend developer in Frankfurt working with Java, Spring Boot and Python. Experience, projects and resume.";
+
 export const metadata: Metadata = {
-  title: "Sudarshan Gopalakrishna",
-  description: "Portfolio of Sudarshan Gopalakrishna — Backend Developer & CS Master's Student at Bauhaus-Universität Weimar",
+  metadataBase: new URL("https://portfolio-sudarshan.vercel.app"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    url: "/",
+    siteName: "Sudarshan Gopalakrishna",
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({
